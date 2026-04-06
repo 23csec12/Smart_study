@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Study</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(to right, #74ebd5, #ACB6E5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      width: 280px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    }
+
+    input, select, button {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+    }
+
+    button {
+      background: teal;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>📚 Smart Study</h2>
+
+  <input type="text" id="name" placeholder="Enter your name">
+
+  <select id="class">
+    <option value="">Select Class</option>
+    <option>10th</option>
+    <option>12th</option>
+  </select>
+
+  <button onclick="goNext()">Enter</button>
+</div>
+
+<script>
+function goNext() {
+  let name = document.getElementById("name").value;
+  let cls = document.getElementById("class").value;
+
+  if(name === "" || cls === "") {
+    alert("Please fill all fields!");
+    return;
+  }
+
+  localStorage.setItem("currentUser", name);
+  localStorage.setItem("class", cls);
+
+  window.location.href = "subject.html";
+}
+</script>
+
+</body>
+</html>
